@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/zgr/.jdks/**)",
+      "Read(//c/Users/zgr/AppData/Local/JetBrains/**)",
+      "Read(//c/Users/zgr/.jdks//**)",
+      "Bash(export JAVA_HOME=\"/c/Users/zgr/.jdks/openjdk-24.0.1\")",
+      "Bash(mvn compile *)",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(npx create-next-app@14 frontend --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl *)",
+      "Bash(netstat -ano)",
+      "Bash(java *)",
+      "Bash(mvn *)",
+      "Read(//c/Program Files/Java/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(export JAVA_HOME=\"C:/Users/zgr/.jdks/openjdk-24.0.1\")",
+      "Bash(export PATH=\"$JAVA_HOME/bin:$PATH\")"
+    ]
+  }
+}
