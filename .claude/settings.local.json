@@ -18,7 +18,8 @@
       "Read(//c/Program Files/Java/**)",
       "Read(//c/Program Files/**)",
       "Bash(export JAVA_HOME=\"C:/Users/zgr/.jdks/openjdk-24.0.1\")",
-      "Bash(export PATH=\"$JAVA_HOME/bin:$PATH\")"
+      "Bash(export PATH=\"$JAVA_HOME/bin:$PATH\")",
+      "Bash(./mvnw compile *)"
     ]
   }
 }

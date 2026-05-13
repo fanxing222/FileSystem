@@ -14,7 +14,7 @@ public class FileListener extends MouseAdapter implements ActionListener, MouseL
     public HashMap<String,FileFrame> FileFrameMap;
     FileUI fileUI;
     FileService fileService;
-    String dir = "D:\\";
+    String dir = System.getProperty("os.name", "").toLowerCase().contains("win") ? "D:\\" : "/tmp";
 
     @Override
     public void actionPerformed(ActionEvent e) {

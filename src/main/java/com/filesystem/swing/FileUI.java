@@ -10,15 +10,36 @@ import java.util.HashMap;
 import java.util.List;
 
 public class FileUI {
-    ImageIcon imgdir=new ImageIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162000.png");
-    ImageIcon imgfile=new ImageIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162019.png");
+    ImageIcon imgdir;
+    ImageIcon imgfile;
     HashMap<String,FileFrame> FileFrameMap=new HashMap<>();
     FileListener fl=new FileListener();
     FileService fileService;
-    String dir="D:\\";
+    String dir;
+
+    // 获取跨平台默认目录 / Get cross-platform default directory
+    private static String getDefaultDir() {
+        String os = System.getProperty("os.name", "").toLowerCase();
+        if (os.contains("win")) {
+            return "D:\\";
+        }
+        return "/tmp";
+    }
+
+    // 加载图标（容错）/ Load icon with fallback
+    private ImageIcon loadIcon(String path) {
+        File file = new File(path);
+        if (file.exists()) {
+            return new ImageIcon(path);
+        }
+        return null;
+    }
 
     // 无参构造器：Swing 独立模式，无需 Spring 容器
     public FileUI(){
+        this.dir = getDefaultDir();
+        this.imgdir = loadIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162000.png");
+        this.imgfile = loadIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162019.png");
         this.fileService = new FileService();
         fl.fileService = this.fileService;
         showUI(dir);
@@ -26,6 +47,9 @@ public class FileUI {
 
     // 有参构造器：Spring Boot 模式，注入 FileService
     public FileUI(FileService fileService){
+        this.dir = getDefaultDir();
+        this.imgdir = loadIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162000.png");
+        this.imgfile = loadIcon("C:\\Users\\zgr\\Pictures\\Screenshots\\屏幕截图 2025-11-23 162019.png");
         this.fileService = fileService;
         fl.fileService = fileService;
         showUI(dir);
